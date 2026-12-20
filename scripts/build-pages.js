@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { demoReport, configuration, PROVIDERS, ALL_SERVICES } from "../src/scanner.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const pageFiles = ["index.html", "app.js", "style.css", "demo-client.js", "demo.json", "NOTICE.txt", ".nojekyll"];
+export const pageFiles = ["index.html", "landing.css", "landing.js", "demo.html", "app.js", "style.css", "demo-client.js", "demo.json", "NOTICE.txt", ".nojekyll"];
 
 export function pagesReport() {
   // Never read process.env, .data, credentials or a running backend for public data.
@@ -52,12 +52,20 @@ export async function buildPages(destination = join(root, "dist")) {
     .replace('id="save-schedule"', 'id="save-schedule" disabled')
     .replace('id="backup"', 'id="backup" disabled')
     .replace('id="live-scan"', 'id="live-scan" disabled')
+    .replace('class="brand" href="./"', 'class="brand" href="./" target="_top" title="About CloudTidy"')
     .replace("Demo proposals cannot be published.", "Demo drafts stay in this browser. GitHub Pages cannot publish issues, run jobs, create database backups or authenticate with OIDC.")
     .replace("No infrastructure changes performed</span>", 'No infrastructure changes performed</span><a href="./NOTICE.txt">Design attribution</a>');
   if (!html.includes('content="static"') || /(?:href|src)="\//.test(html)) throw new Error("Static HTML must use project-relative assets and explicit demo mode.");
-  await writeFile(join(destination, "index.html"), html);
-  for (const name of ["app.js", "style.css", "demo-client.js"]) await copyFile(join(root, "web", name), join(destination, name));
-  await writeFile(join(destination, "demo.json"), JSON.stringify(pagesReport()));
+  await writeFile(join(destination, "demo.html"), html);
+  const report = pagesReport();
+  const landing = (await readFile(join(root, "web/landing.html"), "utf8"))
+    .replaceAll("{{PROVIDER_COUNT}}", String(PROVIDERS.length))
+    .replaceAll("{{SERVICE_COUNT}}", String(ALL_SERVICES.length))
+    .replaceAll("{{RESOURCE_COUNT}}", String(report.resources.length));
+  if (/(?:href|src)="\//.test(landing) || /\{\{[A-Z_]+\}\}/.test(landing)) throw new Error("Landing page must use project-relative assets and resolved coverage counts.");
+  await writeFile(join(destination, "index.html"), landing);
+  for (const name of ["app.js", "style.css", "demo-client.js", "landing.css", "landing.js"]) await copyFile(join(root, "web", name), join(destination, name));
+  await writeFile(join(destination, "demo.json"), JSON.stringify(report));
   await copyFile(join(root, "NOTICE"), join(destination, "NOTICE.txt"));
   await writeFile(join(destination, ".nojekyll"), "");
   return destination;

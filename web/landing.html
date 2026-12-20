@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudTidy &middot; Less waste. More clarity.</title>
+  <meta name="description" content="Evidence-first cloud hygiene for AWS, Azure, Google Cloud and Kubernetes/OpenShift. Explore the project and try a browser-only interactive demo.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="./landing.css">
+  <script src="./landing.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CloudTidy home"><span class="brand-mark">C</span>CloudTidy</a>
+    <nav id="site-tabs" role="tablist" aria-label="Explore CloudTidy">
+      <a id="overview-tab" role="tab" href="./" aria-controls="overview-panel" aria-selected="true" tabindex="0">Overview</a>
+      <a id="demo-tab" role="tab" href="./demo.html" aria-controls="demo-panel" aria-selected="false" tabindex="-1">Demo <span class="live-dot"></span></a>
+    </nav>
+    <div class="header-links"><button id="site-theme" type="button" aria-label="Use light theme">Light theme</button><a href="https://github.com/asancheza/cloudtidy">GitHub &nearr;</a></div>
+  </header>
+
+  <main id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> READ-ONLY. EVIDENCE-FIRST. MULTICLOUD.</div>
+        <h1>A cleaner cloud.<br><span>A clearer decision.</span></h1>
+        <p class="hero-description">Forgotten preview environments. Expired resources. Ownership lost in a sea of tags. CloudTidy brings the evidence together so your team can review what to keep and what to clean up.</p>
+        <div class="hero-actions"><a class="button primary" href="./demo.html" data-open-demo>Try the interactive demo &rarr;</a><a class="button" href="https://github.com/asancheza/cloudtidy#run">Run it locally &nearr;</a></div>
+        <p class="quiet">No account required for the demo. No cloud credentials. No infrastructure changes.</p>
+      </div>
+      <div class="product-preview" aria-label="Illustrative CloudTidy review workflow">
+        <div class="preview-top"><span class="brand-mark small">C</span><strong>CloudTidy</strong><span class="preview-badge">Illustrative workflow</span></div>
+        <div class="preview-heading"><span class="eyebrow">YOUR CLOUD, WITH GUARDRAILS</span><h2>Evidence before action.</h2></div>
+        <div class="preview-scopes"><span>AWS</span><span>Azure</span><span>Google Cloud</span><span>OpenShift</span></div>
+        <div class="preview-row"><span class="resource-icon">01</span><div><strong>Temporary resource</strong><small>Explicit lifecycle tags + expiration</small></div><span class="signal">Review</span></div>
+        <div class="preview-row"><span class="resource-icon">02</span><div><strong>Configuration finding</strong><small>A finding is not deletion permission</small></div><span class="signal neutral">Inspect</span></div>
+        <div class="preview-row"><span class="resource-icon">03</span><div><strong>Production resource</strong><small>Production and protected tags</small></div><span class="signal protected">Excluded</span></div>
+        <div class="preview-footer"><span class="live-dot"></span> Human review, never automatic deletion.</div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Project coverage"><div><strong>{{PROVIDER_COUNT}}</strong><span>provider families</span></div><div><strong>{{SERVICE_COUNT}}</strong><span>resource types supported</span></div><div><strong>{{RESOURCE_COUNT}}</strong><span>synthetic demo resources</span></div><div><strong>0</strong><span>automatic deletions</span></div></section>
+
+    <section class="content-section" id="why-cloudtidy">
+      <div class="section-heading"><span class="eyebrow">CLOUD HYGIENE, NOT GUESSWORK</span><h2>Turn scattered metadata<br>into reviewable evidence.</h2><p>Old does not mean unused. Unattached does not mean disposable. CloudTidy keeps findings, cleanup candidates and unknown costs separate.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature-number">01 / DISCOVER</span><h3>One review workspace</h3><p>Scope accounts, subscriptions, projects and namespaces. Filter resources by provider, type, owner and review status.</p></article>
+        <article class="feature"><span class="feature-number">02 / UNDERSTAND</span><h3>Lifecycle evidence</h3><p>Explicit temporary metadata plus expiration or a verified closed pull request. Optional usage, dependency and retention evidence adds context, not deletion approval.</p></article>
+        <article class="feature"><span class="feature-number">03 / PROTECT</span><h3>Guardrails first</h3><p>Production, protected tags and supported provider deletion protection block candidacy. Missing evidence and unknown costs stay visible.</p></article>
+        <article class="feature"><span class="feature-number">04 / REVIEW</span><h3>Your team makes the call</h3><p>Review or dismiss candidates, export reports and draft investigation proposals. Approved backend proposals create GitHub issues, not IaC edits or deletion requests.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><span class="eyebrow">BUILT FOR YOUR PLATFORM</span><h2>Across clouds. Within your scope.</h2><p>Collectors use existing authenticated CLIs. Cloud cluster metadata and Kubernetes workload inventory are separate scopes.</p></div>
+      <div class="cloud-grid">
+        <article><span class="cloud-symbol aws">AWS</span><h3>Amazon Web Services</h3><p>EC2, EBS, RDS, EKS, S3, Lambda and more. Fifteen resource types with explicit region and service selection.</p></article>
+        <article><span class="cloud-symbol azure">AZ</span><h3>Microsoft Azure</h3><p>VMs, disks, IPs, load balancers, Storage, AKS and ARO metadata. Explicit subscriptions, no active-account switching.</p></article>
+        <article><span class="cloud-symbol gcp">GC</span><h3>Google Cloud</h3><p>Compute, disks, IPs, forwarding rules, GKE and Storage. Explicit projects; bucket contents are not read.</p></article>
+        <article><span class="cloud-symbol kube">K8s</span><h3>Kubernetes &amp; OpenShift</h3><p>Namespaces, workloads, PVCs, services and routes. ROSA and ARO workloads use your existing authenticated OpenShift contexts.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section architecture-section">
+      <div class="section-heading"><span class="eyebrow">YOUR INFRASTRUCTURE STAYS YOURS</span><h2>Run the service where you trust it.</h2><p>The real scanner runs on Node.js, not GitHub Pages. Credentials stay with your backend CLIs and never reach the browser.</p></div>
+      <div class="architecture"><div><strong>Authenticated CLIs</strong><span>Scoped, read-only collection</span></div><span class="flow-arrow" aria-hidden="true">&rarr;</span><div><strong>Node.js + SQLite</strong><span>Evidence, reviews and audit</span></div><span class="flow-arrow" aria-hidden="true">&rarr;</span><div><strong>Browser workspace</strong><span>Your team's review decisions</span></div></div>
+      <div class="deployment-grid"><div><h3>Start locally</h3><p>Node.js 22.13 or newer. The first report is synthetic; real scanning is opt-in.</p><pre><code>git clone https://github.com/asancheza/cloudtidy.git
+cd cloudtidy
+npm ci
+npm start</code></pre><a class="text-link" href="https://github.com/asancheza/cloudtidy#live-inventory">Read the setup and permission guide &nearr;</a></div><div><h3>Configured for one organization</h3><p>The backend includes OIDC roles, durable SQLite audit, background jobs, backups, opt-in billing, Slack notifications and human-approved GitHub investigation issues.</p><p class="deployment-note">Production use still requires your IdP, temporary cloud credentials, HTTPS, integration configuration and real-account validation. CloudTidy is not a hosted multi-tenant SaaS.</p></div></div>
+    </section>
+
+    <section class="closing"><span class="eyebrow">EXPLORE BEFORE YOU CONNECT</span><h2>Play with the workflow.<br>Leave your infrastructure untouched.</h2><p>The demo uses {{RESOURCE_COUNT}} synthetic resources. Reviews and drafts stay in your browser. No real APIs are called.</p><a class="button primary" href="./demo.html" data-open-demo>Open the Demo tab &rarr;</a></section>
+  </main>
+
+  <section id="demo-panel" role="tabpanel" aria-labelledby="demo-tab" hidden>
+    <div class="demo-heading"><div><span class="eyebrow">INTERACTIVE SANDBOX</span><h1>Meet your cleaner cloud.</h1><p>Filter providers, inspect evidence, review candidates and export JSON. All data is synthetic; live scans and integrations are disabled.</p></div><a class="button" href="./demo.html" target="_blank" rel="noopener">Open full screen &nearr;</a></div>
+    <div class="demo-tips"><strong>Try it:</strong><span>Choose a provider</span><span>Open a resource</span><span>Mark it reviewed</span><span>Export your report</span></div>
+    <iframe id="demo-frame" title="CloudTidy interactive synthetic demo" data-src="./demo.html" loading="lazy"></iframe>
+    <p class="demo-note">Browser-only reviews are not server audit records or deletion approval. Live accounts require the separate backend. <a href="https://github.com/asancheza/cloudtidy#github-pages-website">How this demo works &nearr;</a></p>
+  </section>
+
+  <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark small">C</span>CloudTidy</a><span>Less waste. More clarity. No automatic deletion.</span><div><a href="https://github.com/asancheza/cloudtidy">Source</a><a href="https://github.com/asancheza/cloudtidy#run">Documentation</a><a href="./NOTICE.txt">Design attribution</a></div></footer>
+</body>
+</html>

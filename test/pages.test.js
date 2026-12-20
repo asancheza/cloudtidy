@@ -49,7 +49,15 @@ test("Pages build contains only synthetic data and works under a repository proj
   try { await buildPages(directory); }
   finally { if (old === undefined) delete process.env.CLOUDTIDY_GCP_PROJECTS; else process.env.CLOUDTIDY_GCP_PROJECTS = old; }
   assert.deepEqual((await readdir(directory)).sort(), [...pageFiles].sort());
-  const html = await readFile(join(directory, "index.html"), "utf8");
+  const landing = await readFile(join(directory, "index.html"), "utf8");
+  assert.ok(landing.includes('href="./landing.css"'));
+  assert.ok(landing.includes('src="./landing.js"'));
+  assert.ok(landing.includes('role="tab" href="./demo.html"'));
+  assert.ok(landing.includes('data-src="./demo.html"'));
+  assert.equal(/<iframe[^>]*\ssrc=/.test(landing), false);
+  assert.equal(landing.includes("{{RESOURCE_COUNT}}"), false);
+  assert.equal(/(?:href|src)="\//.test(landing), false);
+  const html = await readFile(join(directory, "demo.html"), "utf8");
   assert.ok(html.includes('name="cloudtidy-deployment" content="static"'));
   assert.ok(html.includes('href="./style.css"'));
   assert.equal(/(?:href|src)="\//.test(html), false);
