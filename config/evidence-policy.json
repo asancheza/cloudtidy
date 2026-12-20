@@ -1,0 +1,9 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "CloudTidyOptionalEvidence",
+    "Effect": "Allow",
+    "Action": ["cloudwatch:GetMetricStatistics", "ec2:DescribeRouteTables", "s3:GetBucketVersioning", "s3:GetBucketObjectLockConfiguration"],
+    "Resource": "*"
+  }]
+}

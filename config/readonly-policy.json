@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudTidyInventoryMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "ec2:DescribeInstances",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeAddresses",
+        "ec2:DescribeNatGateways",
+        "ec2:DescribeSnapshots",
+        "elasticloadbalancing:DescribeLoadBalancers",
+        "elasticloadbalancing:DescribeTags",
+        "elasticloadbalancing:DescribeTargetGroups",
+        "rds:DescribeDBInstances",
+        "rds:ListTagsForResource",
+        "eks:ListClusters",
+        "eks:DescribeCluster",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
+        "s3:GetBucketTagging",
+        "logs:DescribeLogGroups",
+        "logs:ListTagsForResource",
+        "ecs:ListClusters",
+        "ecs:ListServices",
+        "ecs:DescribeServices",
+        "ecs:ListTagsForResource",
+        "lambda:ListFunctions",
+        "lambda:ListTags",
+        "autoscaling:DescribeAutoScalingGroups",
+        "ecr:DescribeRepositories",
+        "ecr:ListTagsForResource",
+        "rds:DescribeDBClusters"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=CloudTidy internal read-only cloud review
+After=network-online.target
+
+[Service]
+Type=simple
+User=cloudtidy
+Group=cloudtidy
+WorkingDirectory=/opt/cloudtidy
+EnvironmentFile=/etc/cloudtidy/cloudtidy.env
+Environment=HOME=/var/lib/cloudtidy
+ExecStart=/usr/bin/node /opt/cloudtidy/src/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=75
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/cloudtidy/.data /var/lib/cloudtidy
+
+[Install]
+WantedBy=multi-user.target

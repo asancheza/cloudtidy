@@ -1,0 +1,20 @@
+# Replace the hostname and certificate paths before deploying.
+# Keep Node bound to loopback; do not expose it directly.
+limit_req_zone $binary_remote_addr zone=cloudtidy_auth:10m rate=10r/m;
+server {
+    listen 443 ssl;
+    server_name cloudtidy.example.com;
+    ssl_certificate /etc/cloudtidy/tls/fullchain.pem;
+    ssl_certificate_key /etc/cloudtidy/tls/private.key;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 8k;
+    location /auth/ {
+        limit_req zone=cloudtidy_auth burst=5 nodelay;
+        proxy_set_header Host cloudtidy.example.com;
+        proxy_pass http://127.0.0.1:4318;
+    }
+    location / {
+        proxy_set_header Host cloudtidy.example.com;
+        proxy_pass http://127.0.0.1:4318;
+    }
+}

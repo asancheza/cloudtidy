@@ -1,0 +1,16 @@
+title: CloudTidy inventory reader
+description: Read-only project resource inventory; no object or credential access
+stage: GA
+includedPermissions:
+  - resourcemanager.projects.get
+  - compute.instances.list
+  - compute.disks.list
+  - compute.addresses.list
+  - compute.globalAddresses.list
+  - compute.forwardingRules.list
+  - compute.globalForwardingRules.list
+  - compute.regions.list
+  - compute.zones.list
+  - container.clusters.list
+  - storage.buckets.list
+  - storage.buckets.get

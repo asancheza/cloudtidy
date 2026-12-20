@@ -1,0 +1,17 @@
+{
+  "name": "cloudtidy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-first, read-only cloud cleanup",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.js",
+    "preview:pages": "node scripts/preview-pages.js",
+    "deploy:pages": "node scripts/deploy-pages.js",
+    "test:pages": "node --test test/pages.test.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "openid-client": "^6.8.1" }
+}
