@@ -19,6 +19,7 @@ async function deploy() {
   const repository = `${match[1]}/${match[2]}`;
   const token = process.env.GH_TOKEN || await run("gh", ["auth", "token", "--hostname", "github.com", "--user", match[1]]);
   const env = { ...process.env, GH_TOKEN: token, GIT_TERMINAL_PROMPT: "0", GIT_TRACE: "0", GIT_TRACE_CURL: "0", GIT_CURL_VERBOSE: "0" };
+  delete env.GIT_CURL_VERBOSE;
   const github = args => run("gh", args, { env });
   const metadata = JSON.parse(await github(["api", `repos/${repository}`, "--jq", "{permissions,html_url}"]));
   if (!metadata.permissions.push || !metadata.permissions.admin) throw new Error("Pages deployment requires repository write and Pages-admin access.");
