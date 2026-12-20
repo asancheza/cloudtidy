@@ -47,6 +47,6 @@ const theme = document.getElementById("site-theme");
 theme.addEventListener("click", () => {
   const light = document.documentElement.dataset.theme !== "light";
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  theme.textContent = light ? "Dark theme" : "Light theme";
+  theme.querySelector(".sr-only").textContent = light ? "Dark theme" : "Light theme";
   theme.setAttribute("aria-label", light ? "Use dark theme" : "Use light theme");
 });
