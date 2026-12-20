@@ -1,0 +1,7 @@
+/* Linear palette and Inter typography adapted from Kube Commander (MIT); see NOTICE. */
+@font-face{font-family:Inter;src:url("./InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#08090a;--panel:#0f1011;--raised:#1c1c1f;--text:#f7f8f8;--muted:#8a8f98;--accent:#7170ff;--accent-bg:#18182f;--blue:#828fff;--primary:#e5e5e6;--primary-hover:#f7f8f8;--on-primary:#08090a;--line:#23252a;--code:#141516;--green:#7cdbaf;--shadow:0 16px 48px #00000020;--background:var(--bg);--foreground:var(--text);--sidebar:var(--bg);--surface:var(--panel);--subtle:var(--code);--hover:var(--raised);--border:var(--line);--control-border:var(--line)}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#fbfbfb;--raised:#f0f0f0;--text:#282a30;--muted:#60646c;--accent:#5965bf;--accent-bg:#f0f1fa;--blue:#5965bf;--primary:#282a30;--primary-hover:#3b3d44;--on-primary:#fff;--line:#e6e6e6;--code:#f7f7f7;--green:#267955;--shadow:0 16px 48px #20202708}
+button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+button.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.brand-icon{background:transparent;color:var(--foreground);border-radius:0;transform:none}

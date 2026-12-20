@@ -7,6 +7,7 @@ import { buildPages, pagesReport, pageFiles } from "../scripts/build-pages.js";
 import { previewPages } from "../scripts/preview-pages.js";
 import { createDemoClient } from "../web/demo-client.js";
 import { configurePages } from "../scripts/deploy-pages.js";
+import { createHash } from "node:crypto";
 
 function memoryStorage() {
   const values = new Map();
@@ -50,16 +51,22 @@ test("Pages build contains only synthetic data and works under a repository proj
   finally { if (old === undefined) delete process.env.CLOUDTIDY_GCP_PROJECTS; else process.env.CLOUDTIDY_GCP_PROJECTS = old; }
   assert.deepEqual((await readdir(directory)).sort(), [...pageFiles].sort());
   const landing = await readFile(join(directory, "index.html"), "utf8");
-  assert.ok(landing.includes('href="./landing.css"'));
-  assert.ok(landing.includes('src="./landing.js"'));
-  assert.ok(landing.includes('role="tab" href="./demo.html"'));
-  assert.ok(landing.includes('data-src="./demo.html"'));
+  assert.match(landing, /href="\.\/landing\.css\?v=[a-f0-9]{12}"/);
+  assert.match(landing, /href="\.\/linear-theme\.css\?v=[a-f0-9]{12}"/);
+  assert.match(landing, /src="\.\/landing\.js\?v=[a-f0-9]{12}"/);
+  assert.match(landing, /role="tab" href="\.\/demo\.html\?v=[a-f0-9]{12}"/);
+  assert.match(landing, /data-src="\.\/demo\.html\?v=[a-f0-9]{12}"/);
   assert.equal(/<iframe[^>]*\ssrc=/.test(landing), false);
   assert.equal(landing.includes("{{RESOURCE_COUNT}}"), false);
   assert.equal(/(?:href|src)="\//.test(landing), false);
   const html = await readFile(join(directory, "demo.html"), "utf8");
+  const styleVersion = createHash("sha256").update(await readFile(join(directory, "landing.css"))).digest("hex").slice(0, 12);
+  const demoVersion = createHash("sha256").update(html).digest("hex").slice(0, 12);
+  assert.ok(landing.includes(`href="./landing.css?v=${styleVersion}"`));
+  assert.ok(landing.includes(`data-src="./demo.html?v=${demoVersion}"`));
   assert.ok(html.includes('name="cloudtidy-deployment" content="static"'));
-  assert.ok(html.includes('href="./style.css"'));
+  assert.match(html, /href="\.\/style\.css\?v=[a-f0-9]{12}"/);
+  assert.ok(html.indexOf('href="./linear-theme.css?v=') > html.indexOf('href="./style.css?v='));
   assert.equal(/(?:href|src)="\//.test(html), false);
   const json = await readFile(join(directory, "demo.json"), "utf8");
   assert.equal(json.includes("PRIVATE-CANARY"), false);
@@ -75,6 +82,9 @@ test("Pages build contains only synthetic data and works under a repository proj
   const page = await fetch(url + "/cloudtidy/");
   assert.equal(page.status, 200);
   for (const name of pageFiles) assert.equal((await fetch(url + `/cloudtidy/${name}`)).status, 200);
+  assert.equal((await fetch(url + "/cloudtidy/InterVariable.woff2")).headers.get("content-type"), "font/woff2");
+  assert.equal((await readFile(join(directory, "InterVariable.woff2"))).toString("ascii", 0, 4), "wOF2");
+  assert.ok((await readFile(join(directory, "Inter-LICENSE.txt"), "utf8")).includes("SIL OPEN FONT LICENSE Version 1.1"));
   assert.equal((await fetch(url + "/api/report")).status, 404);
   assert.equal((await fetch(url + "/cloudtidy/.data/state.json")).status, 404);
 });

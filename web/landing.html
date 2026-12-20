@@ -6,35 +6,40 @@
   <title>CloudTidy &middot; Less waste. More clarity.</title>
   <meta name="description" content="Evidence-first cloud hygiene for AWS, Azure, Google Cloud and Kubernetes/OpenShift. Explore the project and try a browser-only interactive demo.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="./linear-theme.css">
   <link rel="stylesheet" href="./landing.css">
   <script src="./landing.js" defer></script>
 </head>
 <body>
+  <div class="announcement"><span><strong>Evidence-first cloud hygiene.</strong> Meet CloudTidy.</span><a href="https://github.com/asancheza/cloudtidy#run">Read the start guide &rarr;</a></div>
+  <div class="home-shell">
   <header class="site-header">
     <a class="brand" href="./" aria-label="CloudTidy home"><span class="brand-mark">C</span>CloudTidy</a>
     <nav id="site-tabs" role="tablist" aria-label="Explore CloudTidy">
       <a id="overview-tab" role="tab" href="./" aria-controls="overview-panel" aria-selected="true" tabindex="0">Overview</a>
       <a id="demo-tab" role="tab" href="./demo.html" aria-controls="demo-panel" aria-selected="false" tabindex="-1">Demo <span class="live-dot"></span></a>
     </nav>
-    <div class="header-links"><button id="site-theme" type="button" aria-label="Use light theme">Light theme</button><a href="https://github.com/asancheza/cloudtidy">GitHub &nearr;</a></div>
+    <div class="header-links"><a href="https://github.com/asancheza/cloudtidy">Resources</a><button id="site-theme" type="button" aria-label="Use light theme"><span class="sr-only">Light theme</span><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></button><a class="button primary small" href="https://github.com/asancheza/cloudtidy#run">Get started</a></div>
   </header>
 
   <main id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> READ-ONLY. EVIDENCE-FIRST. MULTICLOUD.</div>
         <h1>A cleaner cloud.<br><span>A clearer decision.</span></h1>
         <p class="hero-description">Forgotten preview environments. Expired resources. Ownership lost in a sea of tags. CloudTidy brings the evidence together so your team can review what to keep and what to clean up.</p>
-        <div class="hero-actions"><a class="button primary" href="./demo.html" data-open-demo>Try the interactive demo &rarr;</a><a class="button" href="https://github.com/asancheza/cloudtidy#run">Run it locally &nearr;</a></div>
+        <div class="hero-actions"><div class="buttons"><a class="button primary" href="./demo.html" data-open-demo>Try the interactive demo</a><a class="button" href="https://github.com/asancheza/cloudtidy#run">Run it locally &rarr;</a></div><a class="release-link" href="./demo.html" data-open-demo><span>Demo</span>{{RESOURCE_COUNT}} synthetic resources <span aria-hidden="true">&rarr;</span></a></div>
         <p class="quiet">No account required for the demo. No cloud credentials. No infrastructure changes.</p>
       </div>
       <div class="product-preview" aria-label="Illustrative CloudTidy review workflow">
         <div class="preview-top"><span class="brand-mark small">C</span><strong>CloudTidy</strong><span class="preview-badge">Illustrative workflow</span></div>
+        <div class="preview-layout"><div class="preview-sidebar" aria-hidden="true"><strong>CloudTidy</strong><span>Workspace</span><div class="preview-nav"><span class="selected">Overview</span><span>Opportunities</span><span>Resource inventory</span><span>Activity history</span></div><small>Read-only by design.<br>No automatic deletion.</small></div><div class="preview-workspace">
         <div class="preview-heading"><span class="eyebrow">YOUR CLOUD, WITH GUARDRAILS</span><h2>Evidence before action.</h2></div>
+        <div class="preview-metrics"><div><span>Synthetic resources</span><strong>{{RESOURCE_COUNT}}</strong></div><div><span>Resource types</span><strong>{{SERVICE_COUNT}}</strong></div><div><span>Automatic deletions</span><strong>0</strong></div></div>
         <div class="preview-scopes"><span>AWS</span><span>Azure</span><span>Google Cloud</span><span>OpenShift</span></div>
         <div class="preview-row"><span class="resource-icon">01</span><div><strong>Temporary resource</strong><small>Explicit lifecycle tags + expiration</small></div><span class="signal">Review</span></div>
         <div class="preview-row"><span class="resource-icon">02</span><div><strong>Configuration finding</strong><small>A finding is not deletion permission</small></div><span class="signal neutral">Inspect</span></div>
         <div class="preview-row"><span class="resource-icon">03</span><div><strong>Production resource</strong><small>Production and protected tags</small></div><span class="signal protected">Excluded</span></div>
+        </div></div>
         <div class="preview-footer"><span class="live-dot"></span> Human review, never automatic deletion.</div>
       </div>
     </section>
@@ -80,6 +85,7 @@ npm start</code></pre><a class="text-link" href="https://github.com/asancheza/cl
     <p class="demo-note">Browser-only reviews are not server audit records or deletion approval. Live accounts require the separate backend. <a href="https://github.com/asancheza/cloudtidy#github-pages-website">How this demo works &nearr;</a></p>
   </section>
 
-  <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark small">C</span>CloudTidy</a><span>Less waste. More clarity. No automatic deletion.</span><div><a href="https://github.com/asancheza/cloudtidy">Source</a><a href="https://github.com/asancheza/cloudtidy#run">Documentation</a><a href="./NOTICE.txt">Design attribution</a></div></footer>
+  <footer class="site-footer"><div><a class="brand" href="./"><span class="brand-mark small">C</span>CloudTidy</a><p>Less waste. More clarity.<br>No automatic deletion.</p></div><div><strong>Product</strong><a href="./">Overview</a><a href="./demo.html" data-open-demo>Interactive demo</a><a href="./demo.html" target="_blank" rel="noopener">Full-screen demo</a></div><div><strong>Resources</strong><a href="https://github.com/asancheza/cloudtidy#run">Get started</a><a href="https://github.com/asancheza/cloudtidy#live-inventory">Scopes &amp; permissions</a><a   href="https://github.com/asancheza/cloudtidy#internal-oidc-deployment">Internal hosting</a></div><div><strong>Project</strong><a href="https://github.com/asancheza/cloudtidy">GitHub</a><a href="./NOTICE.txt">Design attribution</a><a href="./Inter-LICENSE.txt">Inter font license</a></div></footer>
+  </div>
 </body>
 </html>

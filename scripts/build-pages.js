@@ -1,10 +1,11 @@
 import { mkdir, readFile, readdir, writeFile, copyFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { demoReport, configuration, PROVIDERS, ALL_SERVICES } from "../src/scanner.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const pageFiles = ["index.html", "landing.css", "landing.js", "demo.html", "app.js", "style.css", "demo-client.js", "demo.json", "NOTICE.txt", ".nojekyll"];
+export const pageFiles = ["index.html", "landing.css", "landing.js", "linear-theme.css", "InterVariable.woff2", "Inter-LICENSE.txt", "demo.html", "app.js", "style.css", "demo-client.js", "demo.json", "NOTICE.txt", ".nojekyll"];
 
 export function pagesReport() {
   // Never read process.env, .data, credentials or a running backend for public data.
@@ -27,8 +28,14 @@ export async function buildPages(destination = join(root, "dist")) {
   await mkdir(destination, { recursive: true });
   const unexpected = (await readdir(destination)).filter(name => !pageFiles.includes(name));
   if (unexpected.length) throw new Error("Static output contains unexpected files. Choose an empty output directory; nothing was deleted.");
+  const versions = {};
+  for (const name of ["app.js", "style.css", "landing.css", "landing.js", "linear-theme.css"])
+    versions[name] = createHash("sha256").update(await readFile(join(root, "web", name))).digest("hex").slice(0, 12);
+  const versionAssets = html => html.replace(/\b(href|src|data-src)="\.\/([^"?]+)"/g,
+    (match, attribute, name) => versions[name] ? `${attribute}="./${name}?v=${versions[name]}"` : match);
   let html = await readFile(join(root, "web/index.html"), "utf8");
   html = html.replace("</head>", `  <meta name="cloudtidy-deployment" content="static">
+  <link rel="stylesheet" href="./linear-theme.css">
   <meta name="description" content="Explore CloudTidy: a Linear-inspired multicloud hygiene demo. Synthetic data only.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
 </head>`);
@@ -56,6 +63,8 @@ export async function buildPages(destination = join(root, "dist")) {
     .replace("Demo proposals cannot be published.", "Demo drafts stay in this browser. GitHub Pages cannot publish issues, run jobs, create database backups or authenticate with OIDC.")
     .replace("No infrastructure changes performed</span>", 'No infrastructure changes performed</span><a href="./NOTICE.txt">Design attribution</a>');
   if (!html.includes('content="static"') || /(?:href|src)="\//.test(html)) throw new Error("Static HTML must use project-relative assets and explicit demo mode.");
+  html = versionAssets(html);
+  versions["demo.html"] = createHash("sha256").update(html).digest("hex").slice(0, 12);
   await writeFile(join(destination, "demo.html"), html);
   const report = pagesReport();
   const landing = (await readFile(join(root, "web/landing.html"), "utf8"))
@@ -63,8 +72,8 @@ export async function buildPages(destination = join(root, "dist")) {
     .replaceAll("{{SERVICE_COUNT}}", String(ALL_SERVICES.length))
     .replaceAll("{{RESOURCE_COUNT}}", String(report.resources.length));
   if (/(?:href|src)="\//.test(landing) || /\{\{[A-Z_]+\}\}/.test(landing)) throw new Error("Landing page must use project-relative assets and resolved coverage counts.");
-  await writeFile(join(destination, "index.html"), landing);
-  for (const name of ["app.js", "style.css", "demo-client.js", "landing.css", "landing.js"]) await copyFile(join(root, "web", name), join(destination, name));
+  await writeFile(join(destination, "index.html"), versionAssets(landing));
+  for (const name of ["app.js", "style.css", "demo-client.js", "landing.css", "landing.js", "linear-theme.css", "InterVariable.woff2", "Inter-LICENSE.txt"]) await copyFile(join(root, "web", name), join(destination, name));
   await writeFile(join(destination, "demo.json"), JSON.stringify(report));
   await copyFile(join(root, "NOTICE"), join(destination, "NOTICE.txt"));
   await writeFile(join(destination, ".nojekyll"), "");

@@ -7,7 +7,7 @@ import { pageFiles } from "./build-pages.js";
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 export function previewPages(directory = root, base = "/cloudtidy/") {
   if (!/^\/[A-Za-z0-9_-]+\/$/.test(base)) throw new Error("Invalid preview project path.");
-  const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json" };
+  const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2" };
   return createServer(async (req, res) => {
     if (!/^(?:127\.0\.0\.1|localhost):\d+$/.test(req.headers.host || "")) { res.writeHead(403); res.end(); return; }
     if (!["GET", "HEAD"].includes(req.method)) { res.writeHead(405); res.end(); return; }

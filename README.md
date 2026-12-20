@@ -16,6 +16,8 @@ Open `http://127.0.0.1:4318`. The first report uses clearly labeled synthetic de
 
 The public site opens with a **project landing page** explaining CloudTidy, its provider coverage, review workflow, guardrails and local/internal deployment. The **Overview / Demo** tabs embed the interactive application without leaving the site; the demo loads only when selected and keeps its state when switching tabs. `#demo` links directly to the Demo tab, and `demo.html` opens the standalone full-screen application. Without JavaScript, the Demo link still opens that standalone page.
 
+The website uses Kube Commander's MIT-licensed **Linear design language**: the same neutral dark/light palettes, locally bundled Inter variable font, heading scale, pill buttons, understated navigation and wide product preview. The demo shares that palette and font. Licenses are included in `NOTICE` and `web/Inter-LICENSE.txt`.
+
 The application is a **static, synthetic demo**, not a hosted cloud scanner. It reuses the Linear-inspired UI: provider/type filters, resource evidence, light/dark themes, browser-only reviews/drafts/history and downloadable demo JSON. The landing page and demo have independent theme controls.
 
 ```sh
@@ -24,11 +26,11 @@ npm run build:pages
 npm run preview:pages
 ```
 
-Preview at `http://127.0.0.1:4319/cloudtidy/`. Project-relative assets work under `/cloudtidy/` on Pages. Only ten allowlisted files are generated in `dist/`; the build never reads `.data`, credentials, environment-specific inventory or a running backend. Unexpected output files cause a failure instead of being published or deleted.
+Preview at `http://127.0.0.1:4319/cloudtidy/`. Project-relative assets work under `/cloudtidy/` on Pages. Stylesheets, scripts and demo links carry content-based versions so a redeployment does not reuse an older cached design. Only thirteen allowlisted files are generated in `dist/`; the build never reads `.data`, credentials, environment-specific inventory or a running backend. Unexpected output files cause a failure instead of being published or deleted.
 
 Reviews and drafts remain in browser storage and never call `/api` endpoints. If browser storage is blocked, the UI discloses that changes are temporary. Export reflects the current browser's synthetic reviews. Live scans, OIDC, scheduling, database backups, Slack and GitHub publication are unavailable on Pages and need the separate Node backend. No live report should ever be copied into the public artifact.
 
-Publish the built static files to the `gh-pages` branch with `npm run deploy:pages`. This command requires repository write/admin access, uses the configured GitHub account for the repository owner unless `GH_TOKEN` is explicitly provided, and never changes the globally active account. It uploads only the ten static files, then configures Pages to serve `gh-pages` at `/`. Concurrent branch updates are rejected, never force-pushed. `NOTICE.txt` preserves Argorun's MIT design attribution.
+Publish the built static files to the `gh-pages` branch with `npm run deploy:pages`. This command requires repository write/admin access, uses the configured GitHub account for the repository owner unless `GH_TOKEN` is explicitly provided, and never changes the globally active account. It uploads only the thirteen static files, then configures Pages to serve `gh-pages` at `/`. Concurrent branch updates are rejected, never force-pushed. `NOTICE.txt` preserves Argorun's MIT design attribution.
 
 An optional Actions workflow is in `config/pages-workflow.yml.example`. If your credentials permit creating workflows, copy it to `.github/workflows/pages.yml` and select **Settings → Pages → Source → GitHub Actions**. It builds on the default branch or manual dispatch and deploys only `dist/`. The branch-based deployment does not require workflow-edit permission.
 
