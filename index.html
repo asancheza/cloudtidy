@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudTidy · Cloud hygiene</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+  <meta name="cloudtidy-deployment" content="static">
+  <meta name="description" content="Explore CloudTidy: a Linear-inspired multicloud hygiene demo. Synthetic data only.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="./"><span class="brand-icon">C</span> CloudTidy <span class="workspace-chevron">⌄</span></a>
+      <div class="workspace-name"><span class="workspace-avatar">P</span><span><span id="workspace-label">Personal workspace</span><small>Cloud hygiene</small></span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <button data-view="overview" class="active"><span>◫</span> Overview</button>
+        <button data-view="opportunities"><span>◇</span> Opportunities <span id="nav-count" class="count">0</span></button>
+        <button data-view="findings"><span>⌁</span> Configuration findings <span id="findings-count" class="count">0</span></button>
+        <button data-view="inventory"><span>▤</span> Resource inventory</button>
+        <button data-view="billing"><span>↗</span> Reported spend</button>
+        <button data-view="history"><span>↻</span> Activity history</button>
+        <button data-view="operations"><span>⚙</span> Operations & proposals</button>
+        <button data-view="integrations"><span>⊞</span> Integrations</button>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot"></span> Read-only by design<p>Your infrastructure stays yours.<br>No delete permissions. Ever.</p></div>
+      <div class="sidebar-bottom"><span class="workspace-avatar">CT</span><span><span id="workspace-mode">Local workspace</span><small>CloudTidy · v0.1</small></span><button id="theme" aria-label="Toggle light theme" title="Toggle theme">◐</button></div>
+    </aside>
+    <div class="workspace">
+      <header><div class="breadcrumb">Workspace <span>/</span> <strong id="page-title">Overview</strong></div><div class="header-tools"><span class="pill" id="identity">Local operator</span><a class="button" id="sign-in" href="#" hidden>Sign in</a><button id="sign-out" hidden>Sign out</button><span class="avatar">CT</span></div></header>
+      <div id="notice" class="notice" role="status"></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <main>
+        <div class="page-heading"><div><div class="eyebrow">LESS WASTE. MORE CLARITY.</div><h1 id="heading">A cleaner cloud starts here.</h1><p id="subtitle">Find forgotten infrastructure. Understand the evidence. Review with confidence.</p></div><div class="actions"><a class="button" id="export-report" href="./demo.json" download="cloudtidy-static-demo.json">↓ Export report</a><button class="primary" id="scan">↻ Refresh demo</button></div></div>
+        <section id="overview">
+          <div class="metrics">
+            <div class="metric"><div class="label">Potential monthly savings <span class="green">↗</span></div><div class="value green" id="savings">—</div><small id="cost-note">Estimated, not realized savings</small></div>
+            <div class="metric"><div class="label">Cleanup opportunities <span>◇</span></div><div class="value" id="opportunity-count">—</div><small>Backed by lifecycle evidence</small></div>
+            <div class="metric"><div class="label">Resources scanned <span>▤</span></div><div class="value" id="resource-count">—</div><small id="region-count">Across configured regions</small></div>
+            <div class="metric"><div class="label">Reviewed <span class="purple">✓</span></div><div class="value" id="reviewed-count">—</div><small>Review is not deletion approval</small></div>
+          </div>
+          <section class="coverage-panel"><div class="section-heading"><h2>Provider coverage</h2><span id="coverage-note" class="muted"></span></div><div id="coverage-grid" class="provider-grid"></div><details class="type-coverage"><summary>Resource type coverage</summary><div id="type-coverage-grid" class="coverage-grid"></div></details></section>
+          <div class="overview-grid"><section class="summary-panel"><div class="section-heading"><h2>Where the waste lives</h2><span class="muted">Estimated USD / month</span></div><div id="cost-bars"></div><p class="footnote">Only known estimates are included. Unknown costs are never treated as zero.</p></section><section class="summary-panel"><div class="section-heading"><h2>Your cloud, with guardrails</h2><span class="pill green">Safe by default</span></div><div class="guardrail"><span class="guardrail-icon">✓</span><div><strong>Evidence before action</strong><p>Closed PRs and explicit expiration, not a guess about utilization.</p></div></div><div class="guardrail"><span class="guardrail-icon">⌁</span><div><strong>Production is protected</strong><p>Production and protected tags exclude resources from candidacy.</p></div></div><div class="guardrail"><span class="guardrail-icon">↗</span><div><strong>You make the final call</strong><p>Review ownership, dependencies and retention before changing IaC.</p></div></div></section></div>
+        </section>
+        <section id="integrations" hidden>
+          <div id="integration-cards" class="integration-grid"></div>
+          <div class="setup" hidden><h2>Keep credentials off the browser.</h2><p>Default mode stays local. Internal hosting requires configured OIDC, an organization claim, roles and an HTTPS reverse proxy. See README for deployment and temporary cloud credentials.</p><pre>CLOUDTIDY_LIVE=1
+CLOUDTIDY_REGIONS=us-east-1,eu-west-1
+CLOUDTIDY_SERVICES=EC2,EBS,EIP,NAT,ELB,RDS,SNAPSHOT,EKS,S3,LOGS
+CLOUDTIDY_PROVIDERS=aws,azure,gcp,kubernetes
+CLOUDTIDY_AZURE_SUBSCRIPTIONS=00000000-0000-0000-0000-000000000000
+CLOUDTIDY_GCP_PROJECTS=your-project-id
+CLOUDTIDY_KUBE_CONTEXTS=your-rosa-context,your-aro-context
+CLOUDTIDY_KUBE_NAMESPACES=preview-checkout,preview-payments
+CLOUDTIDY_KUBE_FLAVOR=openshift
+CLOUDTIDY_REPOSITORIES=your-org/your-repo
+CLOUDTIDY_GP3_RATE=0.08</pre><p>Only AWS is selected by default. Azure and GCP require explicit subscriptions/projects; Kubernetes requires existing contexts and explicit namespace scope. No credentials, contexts or kubeconfigs are created or switched. ROSA and ARO are covered through your OpenShift contexts.</p><p>Select services independently with <code>CLOUDTIDY_SERVICES</code>, <code>CLOUDTIDY_AZURE_SERVICES</code>, <code>CLOUDTIDY_GCP_SERVICES</code> and <code>CLOUDTIDY_KUBE_SERVICES</code>. See the README and files in <code>config/</code> for read-only permissions. A denied API call fails the whole scan, not silently skipping a provider.</p><p>Cloud EKS/AKS/ARO/GKE inventory is metadata-only; the separate Kubernetes connector reads selected namespaces, workloads, PVCs, services, quotas and OpenShift routes. It never reads Secrets, container logs, object contents or cloud credentials.</p><h2>Optional billing queries</h2><pre>CLOUDTIDY_BILLING=aws,azure,gcp
+CLOUDTIDY_GCP_BILLING_TABLE=export-project.dataset.gcp_billing_export_v1_account</pre><p>Opt-in provider spend for the last 30 completed UTC days. Queries may incur charges; GCP needs an existing standard billing export and the <code>bq</code> CLI. Reporting lag applies. Spend is not cleanup savings; currencies remain separate.</p><h2>Resource tags</h2><pre>Environment = preview
+cloudtidy:repository = your-org/your-repo
+cloudtidy:pr = 284
+cloudtidy:owner = Platform
+cloudtidy:expires-at = 2026-12-18T00:00:00Z
+cloudtidy:protected = true  # optional protection</pre><p>Tags are assertions, not proof of ownership or safe deletion. A failed live scan preserves the previous report.</p></div>
+        </section>
+        <section id="billing-view" hidden><div class="section-heading"><h2>Provider-reported spend</h2><span class="pill">Not cleanup savings</span></div><p id="billing-note" class="footnote"></p><div id="billing-cards" class="integration-grid"></div></section>
+        <section id="history-view" hidden><div class="section-heading"><h2>Browser demo activity</h2><a id="audit-report" href="./demo.json" download="cloudtidy-static-demo.json" class="button">Audit JSON</a></div><p class="footnote">These are browser-only demo interactions, not server audit records. No real inventory is read or changed.</p><div id="history-list"></div></section>
+        <section id="operations-view" hidden>
+          <div class="section-heading"><h2>Static demo controls</h2><span class="pill" id="storage-status"></span></div>
+          <p id="operations-status" class="footnote"></p>
+          <p id="operations-feedback" role="status"></p>
+          <div class="operations-controls"><label>Live scan interval (minutes; 0 disables)<input id="schedule-minutes" disabled type="number" min="0" max="10080" value="0"></label><button id="save-schedule" disabled>Save schedule</button><button id="backup" disabled>Create database backup</button></div>
+          <h2>Demo refreshes</h2><div id="job-list"></div>
+          <h2>Human-reviewed proposals</h2><p class="footnote">Draft from a candidate's detail panel. Publishing creates a GitHub investigation issue, not an IaC change or approval to delete. Requires admin approval, a reviewed live candidate, an allowlisted repository and explicit integration configuration. Demo drafts stay in this browser. GitHub Pages cannot publish issues, run jobs, create database backups or authenticate with OIDC.</p><div id="proposal-list"></div>
+        </section>
+        <section id="resource-section">
+          <div class="section-heading"><h2 id="table-title">Opportunities worth a closer look</h2><span class="muted" id="last-scan"></span></div>
+          <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search resources, owners, repositories…" aria-label="Search resources"></label><select id="provider-filter" aria-label="Filter provider"><option value="all">All providers</option></select><select id="type-filter" aria-label="Filter resource type"><option value="all">All resource types</option></select><select id="status-filter" aria-label="Filter review status"><option value="all">All review statuses</option><option value="pending">Pending review</option><option value="reviewed">Reviewed</option><option value="dismissed">Dismissed</option></select><span class="muted" id="result-count"></span></div>
+          <div class="table-scroll"><table><thead><tr><th>Resource</th><th>Review signal</th><th>Owner</th><th>Region</th><th>Est. / month</th><th>Review</th></tr></thead><tbody id="resources"></tbody></table><div id="empty" class="empty" hidden><span>◇</span><h2>No matching resources</h2><p id="empty-message">Try another search or filter.</p></div></div>
+        </section>
+      </main>
+      <footer><span><span class="status-dot"></span> No infrastructure changes performed</span><a href="./NOTICE.txt">Design attribution</a><span id="footer-mode">Loading report…</span></footer>
+    </div>
+  </div>
+  <dialog id="detail"><div class="detail-header"><span class="eyebrow">RESOURCE REVIEW</span><button id="close-detail" aria-label="Close resource details">✕</button></div><div id="detail-content"></div></dialog>
+  <dialog id="scan-dialog"><div class="detail-header"><h2>Scan your workspace</h2><button id="close-scan" aria-label="Close scan dialog">✕</button></div><p>Refresh the synthetic dataset in this browser. No infrastructure or API calls.</p><button id="demo-scan" class="scan-option"><strong>Explore demo data <span>↗</span></strong><small>Synthetic resources. No cloud credentials or API calls.</small></button><button id="live-scan" disabled class="scan-option"><strong>Scan configured providers <span>↗</span></strong><small id="live-description">Unavailable on GitHub Pages; live scanning needs the separate backend.</small></button><p class="footnote">GitHub Pages hosts static files only. This demo never calls cloud, cluster, billing or GitHub APIs.</p></dialog>
+</body>
+</html>
