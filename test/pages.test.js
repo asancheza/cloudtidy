@@ -6,11 +6,40 @@ import { tmpdir } from "node:os";
 import { buildPages, pagesReport, pageFiles } from "../scripts/build-pages.js";
 import { previewPages } from "../scripts/preview-pages.js";
 import { createDemoClient } from "../web/demo-client.js";
+import { configurePages } from "../scripts/deploy-pages.js";
 
 function memoryStorage() {
   const values = new Map();
   return { getItem: key => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
 }
+test("Pages configuration handles branch auto-enablement between GET and POST", async () => {
+  const expected = { build_type: "legacy", source: { branch: "gh-pages", path: "/" }, html_url: "https://asancheza.github.io/cloudtidy/" };
+  const methods = [];
+  const github = async args => {
+    const method = args.includes("--method") ? args[args.indexOf("--method") + 1] : "GET";
+    methods.push(method);
+    if (methods.length === 1) throw Object.assign(new Error("Not found"), { stderr: "gh: Not Found (HTTP 404)" });
+    if (method === "POST") throw Object.assign(new Error("Already enabled"), { stderr: "gh: GitHub Pages is already enabled. (HTTP 409)" });
+    return JSON.stringify(expected);
+  };
+  assert.deepEqual(await configurePages(github, "asancheza/cloudtidy"), expected);
+  assert.deepEqual(methods, ["GET", "POST", "GET"]);
+  await assert.rejects(configurePages(async () => { throw new Error("Permission denied"); }, "asancheza/cloudtidy"), /Permission denied/);
+});
+
+test("Pages configuration confirms source with GET after an empty PUT response", async () => {
+  const expected = { build_type: "legacy", source: { branch: "gh-pages", path: "/" }, html_url: "https://asancheza.github.io/cloudtidy/" };
+  const methods = [];
+  const github = async args => {
+    const method = args.includes("--method") ? args[args.indexOf("--method") + 1] : "GET";
+    methods.push(method);
+    if (method === "PUT") return "";
+    return JSON.stringify(methods.length === 1 ? { ...expected, build_type: "workflow" } : expected);
+  };
+  assert.deepEqual(await configurePages(github, "asancheza/cloudtidy"), expected);
+  assert.deepEqual(methods, ["GET", "PUT", "GET"]);
+});
+
 test("Pages build contains only synthetic data and works under a repository project prefix", async t => {
   const directory = await mkdtemp(join(tmpdir(), "cloudtidy-pages-"));
   let server;

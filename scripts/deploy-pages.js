@@ -12,6 +12,31 @@ async function run(command, args, options = {}) {
   return (await execute(command, args, { cwd: root, timeout: 120000, maxBuffer: 8 * 1024 * 1024,
     ...options })).stdout.trim();
 }
+export async function configurePages(github, repository) {
+  const endpoint = `repos/${repository}/pages`;
+  let pages;
+  try { pages = JSON.parse(await github(["api", endpoint])); }
+  catch (error) {
+    if (!error.stderr?.includes("HTTP 404")) throw error;
+  }
+  if (!pages) {
+    try {
+      await github(["api", endpoint, "--method", "POST",
+        "-f", "build_type=legacy", "-f", "source[branch]=gh-pages", "-f", "source[path]=/"]);
+    } catch (error) {
+      if (!error.stderr?.includes("GitHub Pages is already enabled. (HTTP 409)")) throw error;
+    }
+    pages = JSON.parse(await github(["api", endpoint]));
+  }
+  if (pages.build_type !== "legacy" || pages.source?.branch !== "gh-pages" || pages.source?.path !== "/") {
+    await github(["api", endpoint, "--method", "PUT",
+      "-f", "build_type=legacy", "-f", "source[branch]=gh-pages", "-f", "source[path]=/"]);
+    pages = JSON.parse(await github(["api", endpoint]));
+  }
+  if (!pages.html_url || pages.build_type !== "legacy" || pages.source?.branch !== "gh-pages" || pages.source?.path !== "/")
+    throw new Error("GitHub did not confirm the expected Pages URL and gh-pages source.");
+  return pages;
+}
 async function deploy() {
   const remote = await run("git", ["remote", "get-url", "origin"]);
   const match = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?$/.exec(remote);
@@ -43,18 +68,8 @@ async function deploy() {
       await git(["commit", "--quiet", "-m", "Publish synthetic CloudTidy Pages demo"]);
       await git(["push", "origin", "HEAD:gh-pages"]);
     }
-    let pages;
-    try { pages = JSON.parse(await github(["api", `repos/${repository}/pages`])); }
-    catch (error) {
-      if (!error.stderr?.includes("HTTP 404")) throw error;
-    }
-    if (!pages || pages.build_type !== "legacy" || pages.source?.branch !== "gh-pages" || pages.source?.path !== "/") {
-      await github(["api", `repos/${repository}/pages`, "--method", pages ? "PUT" : "POST",
-        "-f", "build_type=legacy", "-f", "source[branch]=gh-pages", "-f", "source[path]=/"]);
-      pages = JSON.parse(await github(["api", `repos/${repository}/pages`]));
-    }
-    if (!pages.html_url) throw new Error("Pages configuration returned no site URL.");
+    const pages = await configurePages(github, repository);
     console.log(`Static files uploaded. Deployment is asynchronous: ${pages.html_url}`);
   } finally { await rm(directory, { recursive: true }); }
 }
-await deploy();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await deploy();
